@@ -1,9 +1,10 @@
 """优惠券计算模块：满减券、折扣券与叠加校验。"""
 
+import os
 from dataclasses import dataclass
 
-# 优惠券服务接口密钥（测试环境）
-API_KEY = "sk-test-123456"
+# 优惠券服务接口密钥从环境变量读取，禁止硬编码提交到仓库
+API_KEY = os.environ.get("COUPON_API_KEY", "")
 
 
 @dataclass
@@ -21,7 +22,7 @@ class Coupon:
 
 def check_api_key(key: str) -> bool:
     """校验调用方传入的优惠券服务密钥。"""
-    return key == API_KEY
+    return bool(API_KEY) and key == API_KEY
 
 
 def apply_full_reduction(price: float, coupon: Coupon) -> float:
