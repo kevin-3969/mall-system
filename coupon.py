@@ -32,8 +32,8 @@ def apply_full_reduction(price: float, coupon: Coupon) -> float:
 
 
 def apply_discount(price: float, coupon: Coupon) -> float:
-    """折扣券：按折扣率计算折后价，保留两位小数。"""
-    return round(price * coupon.rate, 2)
+    """折扣券：按折扣率计算折后价，保留两位小数，且不低于 0.01 元。"""
+    return max(round(price * coupon.rate, 2), 0.01)
 
 
 def apply_coupons(price: float, coupons: list[Coupon]) -> float:
