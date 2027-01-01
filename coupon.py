@@ -26,7 +26,7 @@ def check_api_key(key: str) -> bool:
 
 def apply_full_reduction(price: float, coupon: Coupon) -> float:
     """满减券：订单金额达到门槛时减去固定金额。"""
-    if price > coupon.threshold:
+    if price >= coupon.threshold:
         return round(price - coupon.reduction, 2)
     return round(price, 2)
 
